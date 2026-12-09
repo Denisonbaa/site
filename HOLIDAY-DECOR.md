@@ -60,6 +60,24 @@ The cost of doing it this way is a small script on every page. It is about four 
 
 ---
 
+## The full Christmas treatment
+
+Christmas gets more than the plain garland: layered pine greenery, glowing lights, decorated corners on the hero, drifting snow and a slow shimmer across the headline.
+
+That greenery is a large piece of artwork, so it is **not** carried in the pages. It lives in `public/holiday/christmas-rich.html` and is fetched only on a day Christmas is running. The other eleven months of the year the site downloads none of it. If the fetch ever fails, the plain garland that is already on the page simply stays, and nothing breaks.
+
+To give another holiday the same treatment, add it to the `RICH` list in `public/js/holidays.js` with the path to its own artwork file.
+
+**Turning the volume up or down.** Near the top of `public/js/holidays.js` are three numbers - how many lights go in the garland band, how many in the hero, and how many snowflakes. Change those and nothing else needs touching. Setting the snow to `0` removes it entirely.
+
+**The greenery is generated, not hand-drawn.** `public/holiday/generate.py` is the script that produces the artwork file. Running `python3 generate.py` and saving the output regenerates it. It is deterministic, so the same script always produces the same garland. Editing the artwork file by hand is possible but pointless - change the script instead.
+
+**On a phone,** the light and snow counts drop automatically and the hero corner greenery is left off, because at that size it reads as a smudge rather than a bough. The garland carries the page on its own.
+
+**Motion.** Anyone who has asked their device to reduce motion gets the greenery, the ornaments and the lights with no movement at all, and no snow - the flakes are never added to the page for them.
+
+---
+
 ## Adding another holiday
 
 Two edits, in the two files named above.

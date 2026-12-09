@@ -89,6 +89,35 @@
   // ornaments, whatever its colors say.
   var STILL = ['veterans', 'mlk'];
 
+  // Days that get the full treatment: layered pine greenery, glowing
+  // lights, decorated hero corners and drifting snow. The greenery is
+  // a separate file fetched only on these days, so the site carries
+  // none of its weight the rest of the year.
+  //
+  // Each entry names the file to fetch from /holiday/.
+  var RICH = {
+    christmas: '/holiday/christmas-rich.html'
+  };
+
+  // How many of each decoration to scatter. Lower these to calm the
+  // whole thing down without touching anything else.
+  var LIGHTS_IN_BAND = 26;
+  var LIGHTS_IN_HERO = 14;
+  var SNOWFLAKES = 22;
+
+  // A phone screen is a fraction of the width but would otherwise get
+  // the same number of decorations, which turns a light scatter into
+  // clutter over the text. Counts are scaled to match, and the hero
+  // corner greenery is dropped below this width - at that size it
+  // reads as a smudge, and the garland carries the page on its own.
+  var NARROW = 600;
+  var isNarrow = window.innerWidth < NARROW;
+  if (isNarrow) {
+    LIGHTS_IN_BAND = 12;
+    LIGHTS_IN_HERO = 6;
+    SNOWFLAKES = 9;
+  }
+
   // ── NOTHING BELOW HERE NEEDS EDITING TO ADD A HOLIDAY ─────────
 
   var root = document.documentElement;
@@ -162,8 +191,131 @@
     active = held !== null ? held : activeHoliday(new Date());
   }
 
-  if (active && active !== 'none') {
-    root.setAttribute('data-holiday', active);
-    if (STILL.indexOf(active) !== -1) root.classList.add('is-still');
+  if (!active || active === 'none') return;
+
+  root.setAttribute('data-holiday', active);
+  if (STILL.indexOf(active) !== -1) root.classList.add('is-still');
+
+
+  // ── THE FULL TREATMENT ────────────────────────────────────────
+  // Everything below runs only on a holiday listed in RICH, and only
+  // once the page has finished laying itself out.
+
+  if (!RICH[active]) return;
+
+  // A small deterministic shuffle, so the scatter looks random but
+  // lands in the same place every time rather than jittering between
+  // page loads.
+  function seeded(seed) {
+    var s = seed;
+    return function () {
+      s = (s * 1103515245 + 12345) % 2147483648;
+      return s / 2147483648;
+    };
+  }
+
+  function scatter(host, count, cls, seed, opts) {
+    var rand = seeded(seed);
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < count; i++) {
+      var el = document.createElement('i');
+      el.className = cls;
+      var size = opts.min + rand() * (opts.max - opts.min);
+      var xFrom = opts.xFrom === undefined ? 0 : opts.xFrom;
+      var xTo = opts.xTo === undefined ? 100 : opts.xTo;
+      el.style.left = (xFrom + rand() * (xTo - xFrom)).toFixed(2) + '%';
+      el.style.top = (opts.topFrom + rand() * (opts.topTo - opts.topFrom)).toFixed(2) + '%';
+      el.style.width = size.toFixed(1) + 'px';
+      el.style.height = size.toFixed(1) + 'px';
+      el.style.animationDelay = (-rand() * opts.cycle).toFixed(2) + 's';
+      el.style.animationDuration = (opts.cycle * (0.65 + rand() * 0.8)).toFixed(2) + 's';
+      if (opts.hues) {
+        el.style.setProperty('--glow', opts.hues[Math.floor(rand() * opts.hues.length)]);
+      }
+      frag.appendChild(el);
+    }
+    host.appendChild(frag);
+  }
+
+  // The warm colors the lights glow in — amber, gold, warm white, a
+  // soft red and a soft green, matching the BAA palette.
+  var GLOW = ['#ffb347', '#ffd98a', '#fff4de', '#ff8f80', '#8fd9b6'];
+
+  function decorate(markup) {
+    var scratch = document.createElement('div');
+    scratch.innerHTML = markup;
+
+    // 1. The garland goes into the band under the menu.
+    var band = document.querySelector('.holiday-band');
+    var garland = scratch.querySelector('#g > svg');
+    if (band && garland) {
+      band.insertBefore(garland, band.firstChild);
+      band.classList.add('is-rich');
+      var lights = document.createElement('div');
+      lights.className = 'holiday-lights';
+      scatter(lights, LIGHTS_IN_BAND, 'holiday-light', 1337,
+              { min: 5, max: 13, topFrom: 8, topTo: 72, cycle: 3.4, hues: GLOW });
+      band.appendChild(lights);
+    }
+
+    // 2. The hero gets greenery in its corners, a few more lights and
+    //    the snow. Every page has one of these two at the top.
+    var hero = document.querySelector('.hero, .page-hero');
+    if (!hero) return;
+
+    var frame = document.createElement('div');
+    frame.className = 'holiday-frame';
+    frame.setAttribute('aria-hidden', 'true');
+
+    if (!isNarrow) {
+      var cl = scratch.querySelector('#cl > svg');
+      var cr = scratch.querySelector('#cr > svg');
+      if (cl) { cl.classList.add('holiday-corner-l'); frame.appendChild(cl); }
+      if (cr) { cr.classList.add('holiday-corner-r'); frame.appendChild(cr); }
+    }
+
+    var heroLights = document.createElement('div');
+    heroLights.className = 'holiday-lights';
+    var half = Math.round(LIGHTS_IN_HERO / 2);
+    scatter(heroLights, half, 'holiday-light', 909,
+            { min: 6, max: 13, xFrom: -2, xTo: 22, topFrom: 0, topTo: 52, cycle: 4.6, hues: GLOW });
+    scatter(heroLights, LIGHTS_IN_HERO - half, 'holiday-light', 5150,
+            { min: 6, max: 13, xFrom: 78, xTo: 102, topFrom: 0, topTo: 52, cycle: 4.6, hues: GLOW });
+    frame.appendChild(heroLights);
+
+    // Snow is skipped for anyone who has asked for less motion.
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm) {
+      var snow = document.createElement('div');
+      snow.className = 'holiday-snow';
+      scatter(snow, SNOWFLAKES, 'holiday-flake', 4242,
+              { min: 4, max: 9, topFrom: -16, topTo: -1, cycle: 11 });
+      frame.appendChild(snow);
+    }
+
+    // The hero needs to be a positioning context for the frame, and
+    // must clip the snow. Both are set here rather than in the
+    // stylesheet so nothing changes for pages without decoration.
+    var pos = window.getComputedStyle(hero).position;
+    if (pos === 'static') hero.style.position = 'relative';
+    hero.style.overflow = 'hidden';
+    hero.insertBefore(frame, hero.firstChild);
+
+    root.classList.add('holiday-rich-ready');
+  }
+
+  function load() {
+    fetch(RICH[active], { cache: 'force-cache' })
+      .then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
+      .then(decorate)
+      // If the greenery cannot be fetched the plain garland that is
+      // already on the page stays exactly as it is. Nothing breaks.
+      .catch(function () {});
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', load);
+  } else {
+    load();
   }
 })();

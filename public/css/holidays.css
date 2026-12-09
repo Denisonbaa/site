@@ -348,3 +348,230 @@ html[data-holiday="veterans"] {
   html[data-holiday].is-still .holiday-band { height: 20px; }
   html[data-holiday].is-still .holiday-ribbon { height: 11px; }
 }
+
+
+/* ================================================================
+   THE FULL TREATMENT
+
+   Layered pine, glowing lights, decorated hero corners and snow.
+   Only ever active on a holiday listed in RICH in holidays.js, and
+   only after that holiday's greenery file has been fetched. If the
+   fetch never lands, everything above still stands on its own.
+   ================================================================ */
+
+
+/* ── THE DEEPER BAND ──────────────────────────────────────────── */
+
+.holiday-band.is-rich {
+  height: 104px;
+  /* The greenery sits over the top of the hero rather than pushing
+     it down, so the page does not jump when the file arrives. */
+  margin-bottom: -34px;
+  z-index: 2;
+}
+
+/* The thin rope from the plain version steps aside once the real
+   greenery is in place. */
+.holiday-band.is-rich .holiday-swag,
+.holiday-band.is-rich .holiday-ornaments,
+.holiday-band.is-rich .holiday-stars { display: none; }
+
+.holiday-greenery {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+
+
+/* ── THE PINE ─────────────────────────────────────────────────
+   Three layers of needles. The back layer is darkest and widest,
+   the front layer lightest and finest, which is what reads as
+   depth rather than a flat green shape.                          */
+
+/* Stroke is set on the group, not on the needles themselves. Each
+   sprig is drawn through <use>, which puts its needles in a shadow
+   tree that a descendant selector cannot reach - but inherited
+   properties like stroke still pass through. */
+.holiday-pine-back  { stroke: #14402d; stroke-width: 2.6; stroke-linecap: round; }
+.holiday-pine-mid   { stroke: #246248; stroke-width: 2.0; stroke-linecap: round; }
+.holiday-pine-front { stroke: #3c8a63; stroke-width: 1.4; stroke-linecap: round; }
+
+
+/* ── ORNAMENTS, BERRIES AND PINECONES ─────────────────────────── */
+
+.holiday-thread { stroke: rgba(255,255,255,0.28); stroke-width: 1; }
+
+.holiday-bauble.ta { fill: #9B2335; }
+.holiday-bauble.tb { fill: #C9A84C; }
+.holiday-bauble.tc { fill: #ece3d2; }
+.holiday-bauble {
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45));
+}
+
+.holiday-gleam { fill: rgba(255,255,255,0.72); }
+.holiday-berry { fill: #c01f30; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.4)); }
+.holiday-cone { fill: #6b4524; }
+.holiday-cone-scale { stroke: #4a2e16; stroke-width: 1.1; fill: none; }
+
+
+/* ── THE LIGHTS ───────────────────────────────────────────────
+   Soft blurred orbs. The blur is what makes them read as lights
+   seen slightly out of focus rather than as coloured dots.       */
+
+.holiday-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.holiday-light {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%,
+              var(--glow, #ffd98a) 0%,
+              var(--glow, #ffd98a) 32%,
+              rgba(255, 217, 138, 0) 72%);
+  filter: blur(1.6px);
+  opacity: 0.5;
+  animation: holiday-glow 3.4s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes holiday-glow {
+  0%, 100% { opacity: 0.32; transform: scale(0.88); }
+  50%      { opacity: 1;    transform: scale(1.16); }
+}
+
+
+/* ── THE HERO FRAME ───────────────────────────────────────────
+   Greenery clustered into the top corners of the hero, with the
+   lights and snow layered over it. It sits behind the hero's own
+   text, which keeps its full contrast.                           */
+
+.holiday-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* The stacking order through the hero, back to front:
+     1  the hero's own colour panels
+     2  the decoration - greenery, lights, snow
+     3  every piece of text
+   Greenery therefore drapes over the crimson panel on the home page,
+   and nothing ever lands on top of a word.                          */
+
+.hero > .hero-right { position: relative; z-index: 1; }
+.hero > .hero-left { position: relative; z-index: 3; }
+.hero .stats-stack { position: relative; z-index: 3; }
+.page-hero > *:not(.holiday-frame) { position: relative; z-index: 3; }
+
+.holiday-corner {
+  position: absolute;
+  top: -14px;
+  width: 330px;
+  height: 250px;
+  opacity: 0.95;
+  -webkit-mask-image: radial-gradient(130% 130% at 0% 0%, #000 52%, transparent 86%);
+  mask-image: radial-gradient(130% 130% at 0% 0%, #000 52%, transparent 86%);
+}
+
+.holiday-corner-l { left: -30px; }
+/* The right corner is the same artwork mirrored, rather than a second
+   drawing that has to be kept in step with the first. */
+.holiday-corner-r {
+  right: -30px;
+  transform: scaleX(-1);
+  width: 290px;
+  height: 205px;
+}
+
+
+/* ── THE SNOW ─────────────────────────────────────────────────
+   Confined to the hero, so nothing ever drifts across body text.
+   Skipped entirely for anyone who has asked for reduced motion -
+   the flakes are never added to the page in that case.           */
+
+.holiday-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.holiday-flake {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.55);
+  filter: blur(0.3px);
+  opacity: 0;
+  animation: holiday-fall 11s linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes holiday-fall {
+  0%   { opacity: 0;    transform: translate3d(0, 0, 0); }
+  8%   { opacity: 0.85; }
+  50%  { transform: translate3d(22px, 300px, 0); }
+  88%  { opacity: 0.7; }
+  100% { opacity: 0;    transform: translate3d(-10px, 620px, 0); }
+}
+
+
+/* ── THE SHIMMER ──────────────────────────────────────────────
+   A slow sweep of light across the hero headline. Falls back to
+   the ordinary cream type anywhere the effect is unsupported.    */
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  html[data-holiday="christmas"].holiday-rich-ready .hero-title,
+  html[data-holiday="christmas"].holiday-rich-ready .page-title {
+    background: linear-gradient(100deg,
+                var(--cream) 0%, var(--cream) 38%,
+                #f3e2ad 46%, #ffffff 50%, #f3e2ad 54%,
+                var(--cream) 62%, var(--cream) 100%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: holiday-shimmer 7s ease-in-out infinite;
+  }
+  /* The italic gold words in the headline keep their own color. */
+  html[data-holiday="christmas"].holiday-rich-ready .hero-title em {
+    -webkit-text-fill-color: var(--gold);
+    color: var(--gold);
+  }
+}
+
+@keyframes holiday-shimmer {
+  0%, 100% { background-position: 120% 0; }
+  50%      { background-position: -20% 0; }
+}
+
+
+/* ── MOTION PREFERENCES, FULL TREATMENT ───────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-light { animation: none; opacity: 0.7; }
+  html[data-holiday="christmas"].holiday-rich-ready .hero-title,
+  html[data-holiday="christmas"].holiday-rich-ready .page-title {
+    animation: none;
+    background-position: 50% 0;
+  }
+}
+
+
+/* ── SMALL SCREENS, FULL TREATMENT ────────────────────────────── */
+
+@media (max-width: 900px) {
+  .holiday-band.is-rich { height: 78px; margin-bottom: -24px; }
+  .holiday-corner { width: 210px; height: 165px; }
+}
+
+@media (max-width: 600px) {
+  .holiday-band.is-rich { height: 58px; margin-bottom: -18px; }
+}
