@@ -60,13 +60,15 @@
 
     // ── December and the new year ─────────────────────────────
     {
+      // Comes down on December 30, so the full Christmas treatment is
+      // gone before New Year's Eve.
       name: 'christmas',
-      fixed: { from: [12, 1], to: [12, 26] }
+      fixed: { from: [12, 1], to: [12, 29] }
     },
     {
       // Wraps the turn of the year.
       name: 'newyear',
-      fixed: { from: [12, 27], to: [1, 2] }
+      fixed: { from: [12, 30], to: [1, 2] }
     },
 
     // ── January ───────────────────────────────────────────────

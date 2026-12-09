@@ -10,7 +10,7 @@ During a holiday period, a narrow decorated band appears across the site directl
 
 Outside those periods it is not there at all. It does not sit hidden behind something or shrink to nothing; the page is built exactly as it was before, and nothing extra is downloaded.
 
-Nobody has to put it up or take it down. The dates are built in. On December 27 the Christmas decoration will be gone on its own, this year and every year after.
+Nobody has to put it up or take it down. The dates are built in. On December 30 the Christmas decoration will be gone on its own, this year and every year after.
 
 The decoration is purely visual. It cannot be clicked, it is skipped entirely by screen readers, and if a visitor has told their phone or computer to reduce motion, the decoration still appears but holds still instead of swinging and blinking.
 
@@ -54,7 +54,7 @@ Two existing files were also touched: `_includes/base.njk` now loads the three f
 
 ## How the timing works
 
-The date check runs in the visitor's browser when the page opens, not when the site is built. That matters because the site only rebuilds when somebody changes something. If the date were checked at build time, the decoration would appear or vanish only on the next rebuild, which might be weeks away — somebody would have to remember to trigger one on December 1 and again on December 27. Checking in the browser removes that chore completely.
+The date check runs in the visitor's browser when the page opens, not when the site is built. That matters because the site only rebuilds when somebody changes something. If the date were checked at build time, the decoration would appear or vanish only on the next rebuild, which might be weeks away — somebody would have to remember to trigger one on December 1 and again on December 30. Checking in the browser removes that chore completely.
 
 The cost of doing it this way is a small script on every page. It is about four kilobytes and it runs once. Nothing is fetched from anywhere else, no outside service is involved, and no information about the visitor is collected or sent anywhere.
 
@@ -111,8 +111,8 @@ Nothing else needs changing. The decoration band, the swinging, the twinkling, t
 |---|---|---|
 | Veterans Day | November 9–12 | Still band |
 | Thanksgiving | Friday before through Saturday after the fourth Thursday | Garland, harvest colors |
-| Christmas | December 1–26 | Garland, crimson and gold |
-| New Year | December 27 – January 2 | Garland, gold and cream |
+| Christmas | December 1–29 | Full treatment (see below) |
+| New Year | December 30 – January 2 | Garland, gold and cream |
 | Martin Luther King Jr. Day | The weekend through the third Monday in January | Still band |
 | Valentine's Day | February 10–15 | Garland, crimson and rose |
 
