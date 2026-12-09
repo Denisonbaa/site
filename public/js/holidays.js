@@ -45,11 +45,49 @@
   // above wider ones that overlap them.
 
   var HOLIDAYS = [
+    // ── November ──────────────────────────────────────────────
+    {
+      // Veterans Day, November 11. A still, dignified band.
+      name: 'veterans',
+      fixed: { from: [11, 9], to: [11, 12] }
+    },
+    {
+      // Thanksgiving, the fourth Thursday in November. Runs from
+      // the Friday before through the Saturday after.
+      name: 'thanksgiving',
+      nth: { month: 11, weekday: 4, nth: 4, startsBefore: 6, endsAfter: 2 }
+    },
+
+    // ── December and the new year ─────────────────────────────
     {
       name: 'christmas',
       fixed: { from: [12, 1], to: [12, 26] }
+    },
+    {
+      // Wraps the turn of the year.
+      name: 'newyear',
+      fixed: { from: [12, 27], to: [1, 2] }
+    },
+
+    // ── January ───────────────────────────────────────────────
+    {
+      // Martin Luther King Jr. Day, the third Monday in January.
+      // A still, dignified band — see the note in holidays.css.
+      name: 'mlk',
+      nth: { month: 1, weekday: 1, nth: 3, startsBefore: 3, endsAfter: 1 }
+    },
+
+    // ── February ──────────────────────────────────────────────
+    {
+      name: 'valentines',
+      fixed: { from: [2, 10], to: [2, 15] }
     }
   ];
+
+  // Days that get the still ribbon instead of the swinging garland.
+  // Add a holiday's name here and it loses all movement and all
+  // ornaments, whatever its colors say.
+  var STILL = ['veterans', 'mlk'];
 
   // ── NOTHING BELOW HERE NEEDS EDITING TO ADD A HOLIDAY ─────────
 
@@ -126,5 +164,6 @@
 
   if (active && active !== 'none') {
     root.setAttribute('data-holiday', active);
+    if (STILL.indexOf(active) !== -1) root.classList.add('is-still');
   }
 })();

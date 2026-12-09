@@ -115,6 +115,38 @@ html[data-holiday] .holiday-band { display: block; }
 }
 
 
+/* ── THE STILL RIBBON ─────────────────────────────────────────
+   Used instead of the garland on days that call for dignity
+   rather than decoration. Three stacked bands of color, no
+   movement of any kind. Hidden unless a holiday turns it on.   */
+
+.holiday-ribbon { display: none; }
+
+html[data-holiday].is-still .holiday-swag,
+html[data-holiday].is-still .holiday-ornaments,
+html[data-holiday].is-still .holiday-stars { display: none; }
+
+html[data-holiday].is-still .holiday-ribbon {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 14px;
+  background: linear-gradient(
+    to bottom,
+    var(--holiday-band-a) 0 33.33%,
+    var(--holiday-band-b) 33.33% 66.66%,
+    var(--holiday-band-c) 66.66% 100%
+  );
+}
+
+/* The still band is shallower than the garland — it needs no room
+   for anything to hang. */
+html[data-holiday].is-still .holiday-band { height: 26px; }
+
+
 /* ── THE STARS ────────────────────────────────────────────────── */
 
 .holiday-stars {
@@ -200,4 +232,119 @@ html[data-holiday="christmas"] .holiday-orn.o5 {
 html[data-holiday="christmas"] .holiday-orn.o3,
 html[data-holiday="christmas"] .holiday-orn.o6 {
   background: radial-gradient(circle at 32% 28%, #f6f2e9, #ddd3c2 70%);
+}
+
+
+/* ── NEW YEAR — December 27 through January 2 ─────────────────
+   Gold rope, gold stars, ornaments in gold and cream only. Quieter
+   and more metallic than Christmas, so the turn of the year reads
+   as a different moment rather than the same decoration left up.  */
+
+html[data-holiday="newyear"] {
+  --holiday-rope: #8a7430;
+  --holiday-star: #E0C877;
+}
+
+html[data-holiday="newyear"] .holiday-orn.o1,
+html[data-holiday="newyear"] .holiday-orn.o3,
+html[data-holiday="newyear"] .holiday-orn.o5,
+html[data-holiday="newyear"] .holiday-orn.o7 {
+  background: radial-gradient(circle at 32% 28%, #efd98f, #C9A84C 70%);
+}
+
+html[data-holiday="newyear"] .holiday-orn.o2,
+html[data-holiday="newyear"] .holiday-orn.o4,
+html[data-holiday="newyear"] .holiday-orn.o6 {
+  background: radial-gradient(circle at 32% 28%, #ffffff, #e4dccd 70%);
+}
+
+
+/* ── VALENTINE'S DAY — February 10 through 15 ─────────────────
+   Crimson is already the BAA's own color, so this reads as the
+   association's red rather than a drugstore pink.                */
+
+html[data-holiday="valentines"] {
+  --holiday-rope: #7d1c2b;
+  --holiday-star: #E8A0AE;
+}
+
+html[data-holiday="valentines"] .holiday-orn.o1,
+html[data-holiday="valentines"] .holiday-orn.o3,
+html[data-holiday="valentines"] .holiday-orn.o5,
+html[data-holiday="valentines"] .holiday-orn.o7 {
+  background: radial-gradient(circle at 32% 28%, #c8475c, #9B2335 70%);
+}
+
+html[data-holiday="valentines"] .holiday-orn.o2,
+html[data-holiday="valentines"] .holiday-orn.o4,
+html[data-holiday="valentines"] .holiday-orn.o6 {
+  background: radial-gradient(circle at 32% 28%, #f6c3cd, #d98b9c 70%);
+}
+
+
+/* ── THANKSGIVING — the week of the fourth Thursday in November ──
+   Harvest colors. Warm and low-key rather than bright.           */
+
+html[data-holiday="thanksgiving"] {
+  --holiday-rope: #6b4a22;
+  --holiday-star: #D9A441;
+}
+
+html[data-holiday="thanksgiving"] .holiday-orn.o1,
+html[data-holiday="thanksgiving"] .holiday-orn.o4,
+html[data-holiday="thanksgiving"] .holiday-orn.o7 {
+  background: radial-gradient(circle at 32% 28%, #d98841, #a85a1e 70%);
+}
+
+html[data-holiday="thanksgiving"] .holiday-orn.o2,
+html[data-holiday="thanksgiving"] .holiday-orn.o5 {
+  background: radial-gradient(circle at 32% 28%, #e3c878, #C9A84C 70%);
+}
+
+html[data-holiday="thanksgiving"] .holiday-orn.o3,
+html[data-holiday="thanksgiving"] .holiday-orn.o6 {
+  background: radial-gradient(circle at 32% 28%, #9c5c3c, #6f3b25 70%);
+}
+
+
+/* ================================================================
+   THE STILL DAYS
+
+   Veterans Day and Martin Luther King Jr. Day are marked, not
+   decorated. No ornaments, no twinkling, nothing that swings. A
+   single still band of color under the menu and nothing more.
+
+   This is deliberate. A blinking ornament on the day this
+   association marks Dr. King would be the wrong note, and the same
+   is true of Veterans Day. If the BAA ever wants words on the site
+   for either day, that belongs in the page itself as real content
+   somebody wrote, not in a decoration the screen reader skips.
+   ================================================================ */
+
+
+/* ── MARTIN LUTHER KING JR. DAY — the third Monday in January ──
+   Red, black and green, in the BAA's own crimson and liberation
+   green rather than flat primaries.                              */
+
+html[data-holiday="mlk"] {
+  --holiday-band-a: #9B2335;
+  --holiday-band-b: #000000;
+  --holiday-band-c: #078D70;
+}
+
+
+/* ── VETERANS DAY — November 9 through 12 ─────────────────────── */
+
+html[data-holiday="veterans"] {
+  --holiday-band-a: #8c2231;
+  --holiday-band-b: #f2ece1;
+  --holiday-band-c: #27405e;
+}
+
+
+/* The still band stays shallow on a phone too. This sits last so it
+   wins over the general small-screen rule further up the file. */
+@media (max-width: 600px) {
+  html[data-holiday].is-still .holiday-band { height: 20px; }
+  html[data-holiday].is-still .holiday-ribbon { height: 11px; }
 }

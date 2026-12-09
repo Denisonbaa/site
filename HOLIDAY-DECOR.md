@@ -87,11 +87,38 @@ Nothing else needs changing. The decoration band, the swinging, the twinkling, t
 
 ---
 
-## A note on which holidays suit this treatment
+## The calendar as it stands
 
-Swinging ornaments and twinkling stars fit Christmas, New Year, and Valentine's Day. They do not fit Veterans Day or Martin Luther King Jr. Day, and for this association in particular a blinking MLK Day banner would land badly.
+| Holiday | When it shows | Treatment |
+|---|---|---|
+| Veterans Day | November 9–12 | Still band |
+| Thanksgiving | Friday before through Saturday after the fourth Thursday | Garland, harvest colors |
+| Christmas | December 1–26 | Garland, crimson and gold |
+| New Year | December 27 – January 2 | Garland, gold and cream |
+| Martin Luther King Jr. Day | The weekend through the third Monday in January | Still band |
+| Valentine's Day | February 10–15 | Garland, crimson and rose |
 
-Those days should use a different treatment built on the same band — a steady crimson and gold bar carrying a short line of text, no movement, no ornaments. The band and the calendar already support that; it is a matter of writing a different style block rather than building anything new.
+---
+
+## Two treatments, and why
+
+Most of these use the garland — a rope with ornaments that swing gently and a few stars that twinkle.
+
+Veterans Day and Martin Luther King Jr. Day do not. Those two get a **still band** instead: a single stripe of color under the menu, no ornaments, no movement of any kind. Red, black and green for Dr. King's day, in the BAA's own crimson and liberation green rather than flat primaries. Red, cream and navy for Veterans Day.
+
+This is deliberate. A blinking ornament on the day this association marks Dr. King would be the wrong note, and the same holds for Veterans Day. These days are marked, not decorated.
+
+To move a holiday between the two treatments, add or remove its name from the `STILL` list near the top of `public/js/holidays.js`. Nothing else changes.
+
+**If you want words on the site for either day** — a line about Dr. King, a note of thanks to veterans — that should not go in this decoration. The band is hidden from screen readers, which is right for an ornament and wrong for a message. Words belong in the page itself, as real content somebody wrote.
+
+---
+
+## One thing worth deciding
+
+February 10–15 is set up for Valentine's Day, but February is also Black History Month. For this association that is the more significant month by a wide margin, and a full-month treatment would be straightforward to add on the same system.
+
+The two would overlap. Worth deciding whether Valentine's Day interrupts a Black History Month treatment for six days, replaces it, or whether Valentine's comes off the calendar entirely.
 
 ---
 
