@@ -1,4 +1,4 @@
-const CACHE_NAME = 'baa-site-v1';
+const CACHE_NAME = 'baa-site-v2';
 
 const PRECACHE_URLS = [
   '/',

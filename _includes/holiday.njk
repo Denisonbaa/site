@@ -1,0 +1,53 @@
+{# ================================================================
+   HOLIDAY DECORATION BAND
+
+   Included once in base.njk, directly after the nav. It sits under
+   the nav bar on every page.
+
+   This markup is always present but completely invisible unless
+   public/js/holidays.js has tagged the page with a holiday. The
+   styling lives in public/css/holidays.css.
+
+   Nothing here is page-specific. Do not copy it into individual
+   pages — one copy in base.njk covers the whole site.
+   ================================================================ #}
+
+<div class="holiday-band" aria-hidden="true">
+
+  {# The rope. Stroke width is held steady while the path stretches
+     to fit any screen width. #}
+  <svg class="holiday-swag" viewBox="0 0 1200 34" preserveAspectRatio="none" focusable="false">
+    <path class="holiday-rope"
+          d="M0,4 C150,34 250,34 300,16 C350,34 450,34 600,4 C750,34 850,34 900,16 C950,34 1050,34 1200,4"
+          fill="none" vector-effect="non-scaling-stroke" />
+  </svg>
+
+  {# The ornaments. Each hangs from a short thread and swings on its
+     own timing so they never move as a block. #}
+  <div class="holiday-ornaments">
+    <span class="holiday-orn o1"></span>
+    <span class="holiday-orn o2"></span>
+    <span class="holiday-orn o3"></span>
+    <span class="holiday-orn o4"></span>
+    <span class="holiday-orn o5"></span>
+    <span class="holiday-orn o6"></span>
+    <span class="holiday-orn o7"></span>
+  </div>
+
+  {# The stars. Pure CSS, each blinking on its own delay. #}
+  <div class="holiday-stars">
+    <i style="left:6%;  top:14%; animation-delay:0s"></i>
+    <i style="left:14%; top:58%; animation-delay:1.3s"></i>
+    <i style="left:23%; top:24%; animation-delay:2.6s"></i>
+    <i style="left:31%; top:66%; animation-delay:0.7s"></i>
+    <i style="left:39%; top:18%; animation-delay:3.1s"></i>
+    <i style="left:47%; top:62%; animation-delay:1.9s"></i>
+    <i style="left:55%; top:28%; animation-delay:0.4s"></i>
+    <i style="left:63%; top:70%; animation-delay:2.2s"></i>
+    <i style="left:71%; top:20%; animation-delay:3.5s"></i>
+    <i style="left:79%; top:60%; animation-delay:1.1s"></i>
+    <i style="left:87%; top:30%; animation-delay:2.9s"></i>
+    <i style="left:94%; top:64%; animation-delay:1.6s"></i>
+  </div>
+
+</div>

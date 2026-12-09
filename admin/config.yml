@@ -293,3 +293,21 @@ collections:
           - { label: "Quick Links Headline", name: "quickLinksHeadline", widget: "string", required: false }
           - { label: "Social Section Headline", name: "socialHeadline", widget: "string", required: false }
           - { label: "Social Section Body", name: "socialBody", widget: "text", required: false }
+  # ── SITE SETTINGS ─────────────────────────────────────────────
+  # Site-wide switches that are not tied to any single page.
+  - name: "settings"
+    label: "Site Settings"
+    editor:
+      preview: false
+    files:
+
+      - label: "Seasonal Decoration"
+        name: "holiday"
+        file: "_data/settings.json"
+        fields:
+          - label: "Show seasonal decoration"
+            name: "holidayDecor"
+            widget: "boolean"
+            default: true
+            required: false
+            hint: "When on, the site adds a small decorated band under the top menu during holiday periods only — it appears and disappears on its own, and there is nothing to take down afterward. Turn this off to remove it everywhere immediately. The site looks completely normal with it off."

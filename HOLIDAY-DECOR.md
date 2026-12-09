@@ -1,0 +1,98 @@
+# Seasonal decoration on denisonbaa.org
+
+This explains the holiday decoration that appears on the site, where it lives, and how to change or remove it. You do not need to know how to code to use the first two sections.
+
+---
+
+## What it does
+
+During a holiday period, a narrow decorated band appears across the site directly under the top menu — a hanging garland with small ornaments and a few stars that twinkle. It shows up on every page at once, because it is built into the shared page frame rather than added page by page.
+
+Outside those periods it is not there at all. It does not sit hidden behind something or shrink to nothing; the page is built exactly as it was before, and nothing extra is downloaded.
+
+Nobody has to put it up or take it down. The dates are built in. On December 27 the Christmas decoration will be gone on its own, this year and every year after.
+
+The decoration is purely visual. It cannot be clicked, it is skipped entirely by screen readers, and if a visitor has told their phone or computer to reduce motion, the decoration still appears but holds still instead of swinging and blinking.
+
+---
+
+## How to turn it off
+
+Go to **denisonbaa.org/admin**, open **Site Settings** in the left-hand list, and switch **Show seasonal decoration** off. Save and publish the way you would any other change.
+
+Netlify rebuilds the site within a minute or two and the decoration is gone everywhere. The switch stays off until you turn it back on, so it will not reappear at the next holiday until you do.
+
+If you want to look at a page without the decoration before deciding, add `?holiday=none` to the end of any address, like this:
+
+```
+https://denisonbaa.org/?holiday=none
+```
+
+That only affects your own browser. Nobody else sees the difference. To preview a holiday out of season, use the holiday's name instead:
+
+```
+https://denisonbaa.org/?holiday=christmas
+```
+
+---
+
+## Where the pieces live
+
+Four files, all in the `Denisonbaa/site` repository.
+
+**`public/js/holidays.js`** holds the calendar. Each holiday is listed with the window of dates it covers. This is the only file that decides *when* something shows.
+
+**`public/css/holidays.css`** holds the appearance — the colors of the rope, the ornaments, and the stars, and how they move. This is the only file that decides *what* it looks like. Each holiday has its own small block near the bottom.
+
+**`_includes/holiday.njk`** is the decoration itself — the rope, seven ornaments, twelve stars. It is included once in the shared page frame, so one copy covers the entire site.
+
+**`_data/settings.json`** holds the on/off switch. This is the file the Site Settings toggle in the CMS actually writes to.
+
+Two existing files were also touched: `_includes/base.njk` now loads the three files above, and `admin/config.yml` gained the Site Settings section that puts the toggle in the CMS.
+
+---
+
+## How the timing works
+
+The date check runs in the visitor's browser when the page opens, not when the site is built. That matters because the site only rebuilds when somebody changes something. If the date were checked at build time, the decoration would appear or vanish only on the next rebuild, which might be weeks away — somebody would have to remember to trigger one on December 1 and again on December 27. Checking in the browser removes that chore completely.
+
+The cost of doing it this way is a small script on every page. It is about four kilobytes and it runs once. Nothing is fetched from anywhere else, no outside service is involved, and no information about the visitor is collected or sent anywhere.
+
+---
+
+## Adding another holiday
+
+Two edits, in the two files named above.
+
+First, add the dates to the `HOLIDAYS` list at the top of `public/js/holidays.js`. For a holiday on fixed dates:
+
+```js
+{ name: 'valentines', fixed: { from: [2, 10], to: [2, 15] } }
+```
+
+For one that moves each year, like the fourth Thursday in November:
+
+```js
+{ name: 'thanksgiving',
+  nth: { month: 11, weekday: 4, nth: 4, startsBefore: 6, endsAfter: 2 } }
+```
+
+`weekday` runs 0 for Sunday through 6 for Saturday. `startsBefore` and `endsAfter` are how many days either side of the day itself the decoration should run.
+
+The list is checked top to bottom and the first match wins, so a narrow window should sit above a wider one that overlaps it.
+
+Second, add a matching block at the bottom of `public/css/holidays.css`. Copy the Christmas block, change `christmas` in each selector to the new name, and set the rope color, star color, and ornament colors.
+
+Nothing else needs changing. The decoration band, the swinging, the twinkling, the mobile sizing, and the reduced-motion handling are shared by every holiday.
+
+---
+
+## A note on which holidays suit this treatment
+
+Swinging ornaments and twinkling stars fit Christmas, New Year, and Valentine's Day. They do not fit Veterans Day or Martin Luther King Jr. Day, and for this association in particular a blinking MLK Day banner would land badly.
+
+Those days should use a different treatment built on the same band — a steady crimson and gold bar carrying a short line of text, no movement, no ornaments. The band and the calendar already support that; it is a matter of writing a different style block rather than building anything new.
+
+---
+
+*Built December 2026. If the site's colors or layout change substantially, the decoration band may need adjusting to match.*
