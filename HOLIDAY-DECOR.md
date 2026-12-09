@@ -10,7 +10,7 @@ During a holiday period, a narrow decorated band appears across the site directl
 
 Outside those periods it is not there at all. It does not sit hidden behind something or shrink to nothing; the page is built exactly as it was before, and nothing extra is downloaded.
 
-Nobody has to put it up or take it down. The dates are built in. On December 27 the Christmas decoration will be gone on its own, this year and every year after.
+Nobody has to put it up or take it down. The dates are built in. On December 30 the Christmas decoration will be gone on its own, this year and every year after.
 
 The decoration is purely visual. It cannot be clicked, it is skipped entirely by screen readers, and if a visitor has told their phone or computer to reduce motion, the decoration still appears but holds still instead of swinging and blinking.
 
@@ -54,9 +54,27 @@ Two existing files were also touched: `_includes/base.njk` now loads the three f
 
 ## How the timing works
 
-The date check runs in the visitor's browser when the page opens, not when the site is built. That matters because the site only rebuilds when somebody changes something. If the date were checked at build time, the decoration would appear or vanish only on the next rebuild, which might be weeks away — somebody would have to remember to trigger one on December 1 and again on December 27. Checking in the browser removes that chore completely.
+The date check runs in the visitor's browser when the page opens, not when the site is built. That matters because the site only rebuilds when somebody changes something. If the date were checked at build time, the decoration would appear or vanish only on the next rebuild, which might be weeks away — somebody would have to remember to trigger one on December 1 and again on December 30. Checking in the browser removes that chore completely.
 
 The cost of doing it this way is a small script on every page. It is about four kilobytes and it runs once. Nothing is fetched from anywhere else, no outside service is involved, and no information about the visitor is collected or sent anywhere.
+
+---
+
+## The full Christmas treatment
+
+Christmas gets more than the plain garland: layered pine greenery, glowing lights, decorated corners on the hero, drifting snow and a slow shimmer across the headline.
+
+That greenery is a large piece of artwork, so it is **not** carried in the pages. It lives in `public/holiday/christmas-rich.html` and is fetched only on a day Christmas is running. The other eleven months of the year the site downloads none of it. If the fetch ever fails, the plain garland that is already on the page simply stays, and nothing breaks.
+
+To give another holiday the same treatment, add it to the `RICH` list in `public/js/holidays.js` with the path to its own artwork file.
+
+**Turning the volume up or down.** Near the top of `public/js/holidays.js` are three numbers - how many lights go in the garland band, how many in the hero, and how many snowflakes. Change those and nothing else needs touching. Setting the snow to `0` removes it entirely.
+
+**The greenery is generated, not hand-drawn.** `public/holiday/generate.py` is the script that produces the artwork file. Running `python3 generate.py` and saving the output regenerates it. It is deterministic, so the same script always produces the same garland. Editing the artwork file by hand is possible but pointless - change the script instead.
+
+**On a phone,** the light and snow counts drop automatically and the hero corner greenery is left off, because at that size it reads as a smudge rather than a bough. The garland carries the page on its own.
+
+**Motion.** Anyone who has asked their device to reduce motion gets the greenery, the ornaments and the lights with no movement at all, and no snow - the flakes are never added to the page for them.
 
 ---
 
@@ -93,8 +111,8 @@ Nothing else needs changing. The decoration band, the swinging, the twinkling, t
 |---|---|---|
 | Veterans Day | November 9–12 | Still band |
 | Thanksgiving | Friday before through Saturday after the fourth Thursday | Garland, harvest colors |
-| Christmas | December 1–26 | Garland, crimson and gold |
-| New Year | December 27 – January 2 | Garland, gold and cream |
+| Christmas | December 1–29 | Full treatment (see below) |
+| New Year | December 30 – January 2 | Garland, gold and cream |
 | Martin Luther King Jr. Day | The weekend through the third Monday in January | Still band |
 | Valentine's Day | February 10–15 | Garland, crimson and rose |
 
